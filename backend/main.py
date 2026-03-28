@@ -1,6 +1,9 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from api.router import api_router
+from database.sqlite import init_db
+
+init_db()
 
 app = FastAPI(title="Meeting Intelligence Hub API")
 
