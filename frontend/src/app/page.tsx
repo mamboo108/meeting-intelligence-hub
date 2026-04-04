@@ -1,64 +1,137 @@
-import Image from "next/image";
+"use client";
+
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { FileDown, Calendar, Users, FileText, ArrowRight, Loader2, PlayCircle, BarChart3, CheckSquare } from "lucide-react";
 
 export default function Home() {
+  const [meetings, setMeetings] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch("http://localhost:8000/api/meetings")
+      .then((res) => res.json())
+      .then((data) => {
+        setMeetings(data);
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.error("Failed to fetch meetings", err);
+        setLoading(false);
+      });
+  }, []);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen bg-background">
+      {/* Navigation */}
+      <nav className="border-b-4 border-black bg-white p-4">
+        <div className="container mx-auto max-w-7xl flex justify-between items-center">
+          <div className="flex items-center gap-3">
+            <div className="flex -space-x-2">
+              <div className="w-8 h-8 rounded-full bg-[#D02020] border-2 border-black mix-blend-multiply" />
+              <div className="w-8 h-8 rounded-none bg-[#1040C0] border-2 border-black mix-blend-multiply" />
+              <div className="w-8 h-8 bg-[#F0C020] border-2 border-black clip-triangle mix-blend-multiply flex [clip-path:polygon(50%_0%,0%_100%,100%_100%)]" />
+            </div>
+            <h1 className="text-2xl font-black tracking-tighter uppercase ml-2">The Hub</h1>
+          </div>
+          <Link href="/upload">
+            <Button variant="primary">Upload Meeting</Button>
+          </Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </nav>
+
+      <main className="container mx-auto max-w-7xl py-12 px-4 sm:px-6 lg:px-8 space-y-16">
+        
+        {/* Hero Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 border-4 border-black bg-[#1040C0] text-white shadow-[8px_8px_0_0_#000000] p-8 lg:p-16">
+          <div className="space-y-6">
+            <h2 className="text-bauhaus-display">Meeting Intelligence</h2>
+            <p className="text-xl font-medium tracking-wide border-l-4 border-white pl-4">
+              Stop asking "what happened?". Turn hours of audio into decisions, action items, and clear insights in seconds.
+            </p>
+            <div className="pt-4">
+              <Link href="/upload">
+                <Button variant="yellow" size="lg" className="text-black">
+                  Get Started <ArrowRight className="w-6 h-6 ml-2" />
+                </Button>
+              </Link>
+            </div>
+          </div>
+          <div className="relative hidden lg:flex justify-center items-center">
+            {/* Geometric Art */}
+            <div className="absolute w-48 h-48 bg-[#D02020] rounded-full border-4 border-black z-10 -ml-24 shadow-[8px_8px_0_0_black]" />
+            <div className="absolute w-40 h-40 bg-[#F0C020] border-4 border-black z-20 rotate-12 shadow-[8px_8px_0_0_black]" />
+            <div className="absolute w-32 h-32 bg-white border-4 border-black z-30 mt-32 ml-32 shadow-[8px_8px_0_0_black]" />
+          </div>
         </div>
+
+        {/* Dashboard Stats */}
+        <div className="space-y-6">
+          <div className="flex items-center gap-4 border-b-4 border-black pb-4">
+            <div className="w-6 h-6 bg-[#D02020] rounded-none border-2 border-black" />
+            <h3 className="text-3xl font-black uppercase">Recent Analysis</h3>
+          </div>
+
+          {loading ? (
+            <div className="h-40 flex items-center justify-center border-4 border-black bg-white">
+              <Loader2 className="w-12 h-12 animate-spin text-black" />
+            </div>
+          ) : meetings.length === 0 ? (
+            <Card className="p-12 text-center bg-[#F0C020] border-black">
+              <h4 className="text-2xl font-bold uppercase mb-4 text-black">No Meetings Yet</h4>
+              <p className="mb-6 font-medium text-black">Upload a transcript to see the magic happen.</p>
+              <Link href="/upload">
+                <Button variant="primary">Upload Your First Transcript</Button>
+              </Link>
+            </Card>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {meetings.map((meeting) => (
+                <Card 
+                  key={meeting.id} 
+                  decoration="triangle"
+                  decorationColor="yellow"
+                  className="group flex flex-col justify-between"
+                >
+                  <div className="p-6 space-y-4">
+                    <h4 className="text-xl font-bold uppercase group-hover:text-[#D02020] transition-colors line-clamp-1">
+                      {meeting.title}
+                    </h4>
+                    
+                    <div className="grid grid-cols-2 gap-4 text-sm font-bold uppercase overflow-hidden border-t-2 border-b-2 border-black py-3">
+                      <div className="flex flex-col">
+                        <span className="text-gray-500 text-xs">Words</span>
+                        <span className="text-lg">{meeting.word_count.toLocaleString()}</span>
+                      </div>
+                      <div className="flex flex-col border-l-2 border-black pl-4">
+                        <span className="text-gray-500 text-xs">Speakers</span>
+                        <span className="text-lg">{meeting.speakers_detected}</span>
+                      </div>
+                    </div>
+                    
+                    <div className="flex gap-4">
+                      <div className="flex items-center text-sm font-medium">
+                        <Calendar className="w-4 h-4 mr-2" />
+                        {meeting.date_str}
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="p-0 border-t-4 border-black">
+                    <Link href={`/meeting/${meeting.id}`} className="block w-full">
+                      <div className="w-full text-center bg-black text-white hover:bg-[#1040C0] transition-colors py-3 font-bold uppercase text-sm tracking-widest flex items-center justify-center">
+                        View Analysis <ArrowRight className="w-4 h-4 ml-2" />
+                      </div>
+                    </Link>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          )}
+        </div>
+
       </main>
     </div>
   );

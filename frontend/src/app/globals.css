@@ -1,26 +1,61 @@
 @import "tailwindcss";
 
+@theme {
+  --color-background: #F0F0F0;
+  --color-foreground: #121212;
+  
+  --color-primary-red: #D02020;
+  --color-primary-blue: #1040C0;
+  --color-primary-yellow: #F0C020;
+  --color-border: #121212;
+  --color-muted: #E0E0E0;
+
+  --font-sans: var(--font-outfit), Arial, Helvetica, sans-serif;
+  --font-display: var(--font-outfit), Arial, Helvetica, sans-serif;
+  
+  --shadow-sm: 4px 4px 0px 0px black;
+  --shadow-md: 6px 6px 0px 0px black;
+  --shadow-lg: 8px 8px 0px 0px black;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #F0F0F0;
+  --foreground: #121212;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Bauhaus specific utility classes */
+@layer utilities {
+  .bauhaus-border {
+    @apply border-2 sm:border-4 border-black;
+  }
+  
+  .bauhaus-shadow {
+    @apply shadow-[4px_4px_0_0_#000000] sm:shadow-[8px_8px_0_0_#000000];
+  }
+  
+  .bauhaus-active {
+    @apply active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all duration-200;
+  }
+  
+  .bauhaus-hover {
+    @apply hover:-translate-y-1 transition-transform duration-200;
+  }
+  
+  .bauhaus-card {
+    @apply bg-white border-4 border-black shadow-[8px_8px_0_0_#000000];
+  }
+
+  .text-bauhaus-display {
+    @apply font-black uppercase tracking-tighter leading-[0.9] text-4xl sm:text-6xl lg:text-8xl;
+  }
 }
