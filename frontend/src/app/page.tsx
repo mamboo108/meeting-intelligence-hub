@@ -11,7 +11,8 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("http://localhost:8000/api/meetings")
+    const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+    fetch(`${API_BASE_URL}/api/meetings`)
       .then((res) => res.json())
       .then((data) => {
         setMeetings(data);
@@ -27,7 +28,8 @@ export default function Home() {
     e.preventDefault();
     if(confirm("Permanently delete this meeting analysis?")) {
       try {
-        await fetch(`http://localhost:8000/api/meetings/${id}`, { method: 'DELETE' });
+        const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+        await fetch(`${API_BASE_URL}/api/meetings/${id}`, { method: 'DELETE' });
         setMeetings(prev => prev.filter(m => m.id !== id));
       } catch (err) {
         console.error("Failed to delete", err);

@@ -52,8 +52,10 @@ export default function UploadPage() {
     formData.append("file", file);
 
     try {
+      const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+      
       // 1. Upload and process the transcript
-      const res = await fetch("http://localhost:8000/api/upload/", {
+      const res = await fetch(`${API_BASE_URL}/api/upload/`, {
         method: "POST",
         body: formData,
       });
@@ -66,7 +68,7 @@ export default function UploadPage() {
       const meetingId = data.meeting_id;
 
       // 2. Trigger background extraction for sentiment and action items
-      await fetch(`http://localhost:8000/api/extract/${meetingId}/start`, {
+      await fetch(`${API_BASE_URL}/api/extract/${meetingId}/start`, {
         method: "POST",
       });
 

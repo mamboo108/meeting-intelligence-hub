@@ -20,10 +20,11 @@ export default function MeetingPage() {
   useEffect(() => {
     // Polling since extraction happens in background
     let interval: NodeJS.Timeout;
+    const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
     
     const fetchDetails = async () => {
       try {
-        const res = await fetch(`http://localhost:8000/api/meetings/${meetingId}`);
+        const res = await fetch(`${API_BASE_URL}/api/meetings/${meetingId}`);
         const result = await res.json();
         setData(result);
         if (result.extractions && Object.keys(result.extractions).length > 0) {
@@ -50,7 +51,8 @@ export default function MeetingPage() {
     setIsChatting(true);
     
     try {
-      const res = await fetch("http://localhost:8000/api/chat/", {
+      const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+      const res = await fetch(`${API_BASE_URL}/api/chat/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ query: userMessage, meeting_context_ids: [meetingId] })
