@@ -39,18 +39,22 @@ def init_db():
             meeting_id TEXT PRIMARY KEY,
             data JSON,
             FOREIGN KEY(meeting_id) REFERENCES meetings(id)
-        )
+        data TEXT
+    )
     """)
-    
+    try:
+        conn.execute("ALTER TABLE meetings ADD COLUMN session_id TEXT DEFAULT 'public'")
+    except sqlite3.OperationalError:
+        pass # Column already exists
     conn.commit()
     conn.close()
 
-def save_meeting(meeting_id, title, filename, date_str, word_count, speakers_detected):
+def save_meeting(meeting_id, title, filename, date_str, word_count, speakers_detected, session_id="public"):
     conn = get_db()
-    conn.execute(
-        "INSERT INTO meetings (id, title, filename, date_str, word_count, speakers_detected) VALUES (?, ?, ?, ?, ?, ?)",
-        (meeting_id, title, filename, date_str, word_count, speakers_detected)
-    )
+    conn.execute('''
+        INSERT OR REPLACE INTO meetings (id, title, filename, date_str, word_count, speakers_detected, session_id)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+    ''', (meeting_id, title, filename, date_str, word_count, speakers_detected, session_id))
     conn.commit()
     conn.close()
 
@@ -72,10 +76,14 @@ def save_sentiment(meeting_id, sentiment_dict):
     conn.commit()
     conn.close()
 
-def get_all_meetings():
+def get_all_meetings(session_id: str = None):
     conn = get_db()
-    cur = conn.execute("SELECT * FROM meetings ORDER BY created_at DESC")
-    rows = cur.fetchall()
+    if session_id:
+        cursor = conn.execute("SELECT * FROM meetings WHERE session_id = ? ORDER BY date_str DESC", (session_id,))
+    else:
+        cursor = conn.execute("SELECT * FROM meetings ORDER BY date_str DESC")
+        
+    rows = cursor.fetchall()
     conn.close()
     return [dict(row) for row in rows]
 

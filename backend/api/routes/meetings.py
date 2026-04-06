@@ -4,8 +4,8 @@ from database.sqlite import get_all_meetings, get_meeting_details, delete_meetin
 router = APIRouter()
 
 @router.get("/")
-def list_meetings():
-    return get_all_meetings()
+def list_meetings(session_id: str = None):
+    return get_all_meetings(session_id)
 
 @router.get("/{meeting_id}")
 def meeting_details(meeting_id: str):

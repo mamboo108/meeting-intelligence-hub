@@ -10,9 +10,23 @@ export default function Home() {
   const [meetings, setMeetings] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
+  // Quick anonymous session helper
+  const getSessionId = () => {
+    if (typeof window !== "undefined") {
+      let sid = localStorage.getItem("hub_session_id");
+      if (!sid) {
+        sid = "user_" + Math.random().toString(36).substring(2, 15);
+        localStorage.setItem("hub_session_id", sid);
+      }
+      return sid;
+    }
+    return "public";
+  };
+
   useEffect(() => {
     const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
-    fetch(`${API_BASE_URL}/api/meetings`)
+    const sessionId = getSessionId();
+    fetch(`${API_BASE_URL}/api/meetings?session_id=${sessionId}`)
       .then((res) => res.json())
       .then((data) => {
         setMeetings(data);

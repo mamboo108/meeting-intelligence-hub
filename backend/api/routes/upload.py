@@ -1,4 +1,4 @@
-from fastapi import APIRouter, File, UploadFile, HTTPException, BackgroundTasks
+from fastapi import APIRouter, File, UploadFile, HTTPException, BackgroundTasks, Form
 import sqlite3
 from services.ingestion import process_transcript
 from database.sqlite import save_meeting
@@ -7,7 +7,7 @@ from database.vector import vector_db
 router = APIRouter()
 
 @router.post("/")
-async def upload_transcript(background_tasks: BackgroundTasks, file: UploadFile = File(...)):
+async def upload_transcript(background_tasks: BackgroundTasks, file: UploadFile = File(...), session_id: str = Form("public")):
     if not file.filename.lower().endswith(('.txt', '.vtt')):
         raise HTTPException(status_code=400, detail="Only .txt and .vtt files are supported.")
     
@@ -24,7 +24,8 @@ async def upload_transcript(background_tasks: BackgroundTasks, file: UploadFile 
         filename=parsed_data["filename"],
         date_str=parsed_data["date_str"],
         word_count=parsed_data["word_count"],
-        speakers_detected=parsed_data["speakers_detected"]
+        speakers_detected=parsed_data["speakers_detected"],
+        session_id=session_id
     )
     
     # 2. Add chunks to ChromaDB

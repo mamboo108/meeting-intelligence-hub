@@ -42,6 +42,18 @@ export default function UploadPage() {
     setFile(selectedFile);
   };
 
+  const getSessionId = () => {
+    if (typeof window !== "undefined") {
+      let sid = localStorage.getItem("hub_session_id");
+      if (!sid) {
+        sid = "user_" + Math.random().toString(36).substring(2, 15);
+        localStorage.setItem("hub_session_id", sid);
+      }
+      return sid;
+    }
+    return "public";
+  };
+
   const handleUpload = async () => {
     if (!file) return;
 
@@ -50,6 +62,7 @@ export default function UploadPage() {
 
     const formData = new FormData();
     formData.append("file", file);
+    formData.append("session_id", getSessionId());
 
     try {
       const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
