@@ -11,6 +11,7 @@ def background_extraction_job(meeting_id: str, full_text: str):
         save_extraction(meeting_id, extraction.model_dump())
     except Exception as e:
         print(f"Extraction failed for {meeting_id}: {e}")
+        save_extraction(meeting_id, {"action_items": [], "decisions": []}) # empty out to stop polling
 
     # 2. Sentiment Profile
     try:
@@ -18,6 +19,7 @@ def background_extraction_job(meeting_id: str, full_text: str):
         save_sentiment(meeting_id, sentiment.model_dump())
     except Exception as e:
         print(f"Sentiment failed for {meeting_id}: {e}")
+        save_sentiment(meeting_id, {"speaker_sentiments": [], "segment_sentiments": []}) # empty out
 
 @router.post("/{meeting_id}/start")
 def start_extraction(meeting_id: str, background_tasks: BackgroundTasks):
@@ -29,13 +31,6 @@ def start_extraction(meeting_id: str, background_tasks: BackgroundTasks):
     if not meeting:
         raise HTTPException(status_code=404, detail="Meeting not found")
         
-    # We didn't store full_text in SQLite to conserve space.
-    # We would actually need to either store the raw text or reconstruct it from Chroma.
-    # For simplicity, since Chroma holds the full chunks, we could merge them.
-    # Or we can just read the file from disk if we stored it!
-    # Wait, the prompt requires 5-minute intervals. 
-    # Let me actually just pull it from vector_db or assume we saved the raw text somewhere.
-    # Let's just fix this by pulling the chunks from Chroma.
     from database.vector import vector_db
     results = vector_db.collection.get(where={"meeting_id": meeting_id})
     if not results or not results["documents"]:

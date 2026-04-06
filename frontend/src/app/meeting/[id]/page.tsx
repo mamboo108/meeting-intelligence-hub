@@ -92,7 +92,7 @@ export default function MeetingPage() {
             <p className="font-bold text-[#1040C0] tracking-widest uppercase">ID: {meetingId.split('-')[0]}</p>
           </div>
           
-          <Button variant="outline" className="border-4 bg-[#F0C020]">
+          <Button variant="outline" className="border-4 bg-[#F0C020] print:hidden" onClick={() => window.print()}>
             Export PDF
           </Button>
         </div>
@@ -160,13 +160,23 @@ export default function MeetingPage() {
                 <h3 className="text-2xl font-black uppercase">Sentiment & Vibe</h3>
               </div>
               <Card className="p-6">
-                <h4 className="font-bold text-lg mb-4 uppercase">Chronological Flow</h4>
+                <h4 className="font-bold text-lg mb-2 uppercase">Chronological Flow</h4>
+                
+                <div className="flex flex-wrap items-center gap-4 mb-4 text-xs font-bold uppercase">
+                  <div className="flex items-center gap-2"><span className="w-3 h-3 bg-[#F0C020] border border-black inline-block" /> Consensus</div>
+                  <div className="flex items-center gap-2"><span className="w-3 h-3 bg-[#D02020] border border-black inline-block" /> Conflict</div>
+                  <div className="flex items-center gap-2"><span className="w-3 h-3 bg-[#F0F0F0] border border-black inline-block" /> Uncertainty</div>
+                  <div className="flex items-center gap-2"><span className="w-3 h-3 bg-[#1040C0] border border-black inline-block" /> Mixed</div>
+                </div>
+
                 <div className="flex gap-2 w-full h-12 mb-4 border-2 border-black">
                   {sentiment?.segment_sentiments?.map((seg: any, idx: number) => {
-                    let bg = "bg-gray-200";
-                    if (seg.vibe.toLowerCase() === "consensus" || seg.vibe.toLowerCase() === "productive") bg = "bg-green-500";
-                    else if (seg.vibe.toLowerCase() === "conflict" || seg.vibe.toLowerCase() === "frustrated") bg = "bg-[#D02020]";
-                    else if (seg.vibe.toLowerCase() === "uncertainty") bg = "bg-[#F0C020]";
+                    const v = seg.vibe.toLowerCase();
+                    let bg = "bg-[#1040C0]"; // Default to Bauhaus Blue
+                    if (v.includes("consensus") || v.includes("productive") || v.includes("collaborative") || v.includes("supportive") || v.includes("positive") || v.includes("agreement")) bg = "bg-[#F0C020]"; // Bauhaus Yellow
+                    else if (v.includes("conflict") || v.includes("frustrated") || v.includes("negative") || v.includes("disagree") || v.includes("tension") || v.includes("directive")) bg = "bg-[#D02020]"; // Bauhaus Red
+                    else if (v.includes("uncertainty") || v.includes("cautious") || v.includes("neutral")) bg = "bg-[#F0F0F0]";
+                    
                     return <div key={idx} className={`flex-1 ${bg} border-r-2 border-black last:border-0`} title={seg.summary} />
                   })}
                 </div>

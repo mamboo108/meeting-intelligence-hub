@@ -97,3 +97,11 @@ def get_meeting_details(meeting_id):
     result["extractions"] = json.loads(e_row["data"]) if e_row else {}
     result["sentiment"] = json.loads(s_row["data"]) if s_row else {}
     return result
+
+def delete_meeting(meeting_id):
+    conn = get_db()
+    conn.execute("DELETE FROM sentiment WHERE meeting_id=?", (meeting_id,))
+    conn.execute("DELETE FROM extractions WHERE meeting_id=?", (meeting_id,))
+    conn.execute("DELETE FROM meetings WHERE id=?", (meeting_id,))
+    conn.commit()
+    conn.close()

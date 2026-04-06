@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { FileDown, Calendar, Users, FileText, ArrowRight, Loader2, PlayCircle, BarChart3, CheckSquare } from "lucide-react";
+import { FileDown, Calendar, Users, FileText, ArrowRight, Loader2, PlayCircle, BarChart3, CheckSquare, X } from "lucide-react";
 
 export default function Home() {
   const [meetings, setMeetings] = useState<any[]>([]);
@@ -22,6 +22,18 @@ export default function Home() {
         setLoading(false);
       });
   }, []);
+
+  const handleDelete = async (e: React.MouseEvent, id: string) => {
+    e.preventDefault();
+    if(confirm("Permanently delete this meeting analysis?")) {
+      try {
+        await fetch(`http://localhost:8000/api/meetings/${id}`, { method: 'DELETE' });
+        setMeetings(prev => prev.filter(m => m.id !== id));
+      } catch (err) {
+        console.error("Failed to delete", err);
+      }
+    }
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -93,8 +105,15 @@ export default function Home() {
                   key={meeting.id} 
                   decoration="triangle"
                   decorationColor="yellow"
-                  className="group flex flex-col justify-between"
+                  className="group flex flex-col justify-between relative"
                 >
+                  <button 
+                    onClick={(e) => handleDelete(e, meeting.id)} 
+                    className="absolute z-10 top-2 right-8 bg-white border-2 border-black w-6 h-6 flex items-center justify-center hover:bg-[#D02020] hover:text-white transition-colors"
+                    title="Delete meeting"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
                   <div className="p-6 space-y-4">
                     <h4 className="text-xl font-bold uppercase group-hover:text-[#D02020] transition-colors line-clamp-1">
                       {meeting.title}

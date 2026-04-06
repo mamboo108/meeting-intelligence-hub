@@ -12,11 +12,14 @@ if env_path.exists():
                 os.environ[key.strip()] = val.strip()
 
 class Settings:
-    # Use OpenAI interface to call Grok (xAI) or OpenAI
-    # Defaulting to standard openai for ease, but allows base url overrides for xAI
+    # Use generic OpenAI setup 
     OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY", "")
-    OPENAI_BASE_URL: str = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1")
-    MODEL_NAME: str = os.getenv("MODEL_NAME", "gpt-4o-mini") # Example fallback: 'grok-2-latest' or 'grok-beta'
+    
+    # Setting explicitly to None will use the default OpenAI base URL 
+    OPENAI_BASE_URL: str | None = os.getenv("OPENAI_BASE_URL", None)
+    
+    # We highly recommend gpt-4o-mini for fast, strict JSON RAG tasks
+    MODEL_NAME: str = os.getenv("MODEL_NAME", "gpt-4o-mini") 
     
     # StoragePaths
     DATA_DIR: str = os.getenv("DATA_DIR", str(Path(__file__).parent.parent / "data"))

@@ -1,0 +1,12 @@
+Sarah: Alright everyone, thanks for joining the Q3 product sync. We have a few key items on the agenda today, primarily regarding the new mobile app launch and the marketing budget.
+Tom: I checked the numbers yesterday, and we are currently over budget for the upcoming ad campaign. I think we need to cut social media spend by 15%.
+Lisa: I disagree, social media is our primary acquisition channel. I'd rather we delay the launch by a week and re-allocate funds from the backend engineering team.
+Sarah: Let's settle down. We can't delay the launch, marketing already sent out the press release to our partners. Tom, how much of a budget deficit are we looking at?
+Tom: About $12,000. 
+Sarah: Okay, let's make a final call right now. We will NOT cut social media, but we will reduce the influencer sponsorship tier from Platinum to Gold. That saves us $15,000 immediately. 
+Lisa: That's a great compromise. I feel much better about that approach.
+Sarah: Excellent. Lisa, can you please email the influencer agency today and officially update our sponsorship tier?
+Lisa: Yes, I can do that by 5 PM.
+Sarah: Perfect. Tom, I also need you to update our Q3 financial projections in the Google Sheet by this Friday so the board is aware of the change.
+Tom: Got it. Will be done by Friday morning.
+Sarah: Great meeting guys. Let's touch base on Monday.
