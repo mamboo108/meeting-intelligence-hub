@@ -39,8 +39,7 @@ def init_db():
             meeting_id TEXT PRIMARY KEY,
             data JSON,
             FOREIGN KEY(meeting_id) REFERENCES meetings(id)
-        data TEXT
-    )
+        )
     """)
     try:
         conn.execute("ALTER TABLE meetings ADD COLUMN session_id TEXT DEFAULT 'public'")
