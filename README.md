@@ -2,7 +2,8 @@
 
 A full-stack, AI-powered internal tool designed to solve the "Double Work" problem by automatically distilling lengthy meeting transcripts into actionable intelligence. 
 
-**Demo Video**: *(Insert your 2-3 minute video walkthrough link here!)*
+**🚀 Live Deployment:** [meeting-intelligence-hub-i51n.vercel.app](https://meeting-intelligence-hub-i51n.vercel.app/)  
+**🎥 Demo Video:** [Watch the Walkthrough on Google Drive](https://drive.google.com/file/d/1a781o7WA1zQx3JLP_IoX08tzDFABC_ON/view?usp=sharing)
 
 > **UI/UX Note:** This project proudly features a stark, custom **Bauhaus Geometric Design System** to strictly separate it from standard template dashboards. 
 
